@@ -12,6 +12,10 @@ const POWERUP_RADIUS      = 14;
 const POWERUP_DROP_CHANCE = 0.15;
 const POWERUP_COLOR       = '#4ff';
 
+// ── Nave ──────────────────────────────────────────────────────────────────────
+const SHIP_SCALE = 2;        // tamaño doble respecto a la nave original
+const SHIP_COLOR = '#b266ff'; // morado
+
 // ── Input ─────────────────────────────────────────────────────────────────────
 const keys = {};
 const justPressed = {};
@@ -184,7 +188,7 @@ class Ship {
     this.angle  = -Math.PI / 2;
     this.vx     = 0;
     this.vy     = 0;
-    this.radius = 12;
+    this.radius = 12 * SHIP_SCALE;
     this.thrusting     = false;
     this.invincible    = 3;
     this.shootCooldown = 0;
@@ -221,7 +225,7 @@ class Ship {
   tryShoot() {
     if (this.shootCooldown > 0 || this.dead) return [];
     this.shootCooldown = 0.2;
-    const NOSE = 21;
+    const NOSE = 21 * SHIP_SCALE;
     const ox = this.x + Math.cos(this.angle) * NOSE;
     const oy = this.y + Math.sin(this.angle) * NOSE;
     return [new Bullet(ox, oy, this.angle)];
@@ -235,7 +239,8 @@ class Ship {
     ctx.save();
     ctx.translate(this.x, this.y);
     ctx.rotate(this.angle);
-    ctx.strokeStyle = this.speedBoost > 0 ? POWERUP_COLOR : '#fff';
+    ctx.scale(SHIP_SCALE, SHIP_SCALE);
+    ctx.strokeStyle = this.speedBoost > 0 ? POWERUP_COLOR : SHIP_COLOR;
     ctx.lineWidth   = 1.5;
     ctx.lineJoin    = 'round';
 
@@ -430,7 +435,7 @@ function drawLifeIcon(x, y) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(-Math.PI / 2);
-  ctx.strokeStyle = '#fff';
+  ctx.strokeStyle = SHIP_COLOR;
   ctx.lineWidth   = 1.2;
   ctx.lineJoin    = 'round';
   ctx.beginPath();

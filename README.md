@@ -40,6 +40,7 @@ Luego visita `http://localhost:3000`.
 
 ## Características
 
+- Nave de color morado y tamaño doble respecto al original
 - 3 vidas con invencibilidad temporal al reaparecer (parpadeo)
 - Asteroides se parten en fragmentos más pequeños al ser destruidos
 - Partículas de explosión al destruir asteroides
